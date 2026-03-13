@@ -1,0 +1,31 @@
+# .NET build outputs
+bin/
+obj/
+out/
+
+# User/IDE files
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Test and diagnostics
+TestResults/
+*.trx
+*.coverage
+*.log
+
+# NuGet and package artifacts
+packages/
+*.nupkg
+
+# Environment files
+.env
+.env.*
+
+# OS/temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
