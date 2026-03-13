@@ -1,0 +1,68 @@
+@page "/"
+@page "/subscriptions"
+@using RSSFeedReader.UI.Models
+@using RSSFeedReader.UI.Services
+@inject SubscriptionsApiClient ApiClient
+
+<PageTitle>Subscriptions</PageTitle>
+
+<h1>Subscriptions</h1>
+
+<EditForm Model="_form" OnValidSubmit="HandleSubmitAsync">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label" for="feed-url">Feed URL</label>
+        <InputText id="feed-url" class="form-control" @bind-Value="_form.Url" />
+        <ValidationMessage For="() => _form.Url" />
+    </div>
+
+    <button class="btn btn-primary" type="submit" disabled="@_isSubmitting">Add Subscription</button>
+</EditForm>
+
+@if (!string.IsNullOrWhiteSpace(_errorMessage))
+{
+    <p class="text-danger mt-3">@_errorMessage</p>
+}
+
+@if (_subscriptions.Count == 0)
+{
+    <p class="mt-4"><em>No subscriptions have been added yet.</em></p>
+}
+else
+{
+    <ul class="list-group mt-4">
+        @foreach (var subscription in _subscriptions)
+        {
+            <li class="list-group-item">@subscription.Url</li>
+        }
+    </ul>
+}
+
+@code {
+    private AddSubscriptionFormModel _form = new();
+    private readonly List<SubscriptionViewModel> _subscriptions = [];
+    private bool _isSubmitting;
+    private string? _errorMessage;
+
+    private async Task HandleSubmitAsync()
+    {
+        _errorMessage = null;
+        _isSubmitting = true;
+
+        try
+        {
+            var createdSubscription = await ApiClient.AddSubscriptionAsync(_form.Url);
+            _subscriptions.Add(createdSubscription);
+            _form = new AddSubscriptionFormModel();
+        }
+        catch (InvalidOperationException ex)
+        {
+            _errorMessage = ex.Message;
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+}

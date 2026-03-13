@@ -63,16 +63,16 @@ description: "Task list for implementing MVP RSS subscription management"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T011 [P] [US1] Add integration tests for POST /api/subscriptions success and blank-input rejection in backend/tests/integration/SubscriptionsPostEndpointTests.cs
-- [ ] T012 [P] [US1] Add unit tests for subscription creation and whitespace trimming in backend/tests/unit/InMemorySubscriptionServiceAddTests.cs
+- [x] T011 [P] [US1] Add integration tests for POST /api/subscriptions success and blank-input rejection in backend/tests/integration/SubscriptionsPostEndpointTests.cs
+- [x] T012 [P] [US1] Add unit tests for subscription creation and whitespace trimming in backend/tests/unit/InMemorySubscriptionServiceAddTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement add-subscription behavior in backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
-- [ ] T014 [US1] Implement POST /api/subscriptions endpoint in backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs
-- [ ] T015 [P] [US1] Create frontend subscription API client for add requests in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
-- [ ] T016 [P] [US1] Create frontend subscription DTOs in frontend/RSSFeedReader.UI/Models/SubscriptionViewModel.cs and frontend/RSSFeedReader.UI/Models/AddSubscriptionFormModel.cs
-- [ ] T017 [US1] Implement the subscription add form and submit flow in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T013 [US1] Implement add-subscription behavior in backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
+- [x] T014 [US1] Implement POST /api/subscriptions endpoint in backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs
+- [x] T015 [P] [US1] Create frontend subscription API client for add requests in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
+- [x] T016 [P] [US1] Create frontend subscription DTOs in frontend/RSSFeedReader.UI/Models/SubscriptionViewModel.cs and frontend/RSSFeedReader.UI/Models/AddSubscriptionFormModel.cs
+- [x] T017 [US1] Implement the subscription add form and submit flow in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
 
 **Checkpoint**: User Story 1 should be fully functional and independently testable.
 

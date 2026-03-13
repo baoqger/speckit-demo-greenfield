@@ -46,3 +46,7 @@ app.UseCors(CorsPolicyName);
 app.MapControllers();
 
 app.Run();
+
+public partial class Program
+{
+}
