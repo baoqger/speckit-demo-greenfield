@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: RSS Feed Reader MVP API
+  version: 0.1.0
+  description: Minimal API contract for managing RSS subscription URLs in-memory.
+servers:
+  - url: http://localhost:5151
+paths:
+  /api/subscriptions:
+    get:
+      summary: List all current subscriptions
+      operationId: listSubscriptions
+      responses:
+        '200':
+          description: Current session subscriptions in insertion order.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSubscriptionsResponse'
+    post:
+      summary: Add a subscription URL
+      operationId: addSubscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddSubscriptionRequest'
+      responses:
+        '201':
+          description: Subscription accepted and stored in memory.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddSubscriptionResponse'
+        '400':
+          description: Request body missing URL or URL is blank.
+components:
+  schemas:
+    AddSubscriptionRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          minLength: 1
+          description: Feed URL supplied by the user. Not validated beyond non-empty in MVP.
+    Subscription:
+      type: object
+      required:
+        - id
+        - url
+        - createdAtUtc
+        - displayOrder
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        createdAtUtc:
+          type: string
+          format: date-time
+        displayOrder:
+          type: integer
+          minimum: 1
+    AddSubscriptionResponse:
+      type: object
+      required:
+        - subscription
+      properties:
+        subscription:
+          $ref: '#/components/schemas/Subscription'
+    ListSubscriptionsResponse:
+      type: object
+      required:
+        - subscriptions
+      properties:
+        subscriptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subscription'
