@@ -32,6 +32,7 @@ description: "Task list for implementing MVP RSS subscription management"
 - [x] T002 Create frontend Blazor WebAssembly project in frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj
 - [x] T003 [P] Create backend xUnit test projects in backend/tests/unit/RSSFeedReader.Api.UnitTests.csproj and backend/tests/integration/RSSFeedReader.Api.IntegrationTests.csproj
 - [x] T004 [P] Create solution file and add all projects in RSSFeedReader.sln
+- [x] T004a Restore NuGet dependencies for all projects in RSSFeedReader.sln (manually completed after initial restore failure)
 
 ---
 

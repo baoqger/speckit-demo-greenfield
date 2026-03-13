@@ -11,6 +11,7 @@
 2. Create frontend Blazor WebAssembly project under `frontend/RSSFeedReader.UI`.
 3. Remove default Blazor demo pages (`Home.razor`, `Counter.razor`, `Weather.razor`) and update
    navigation so only MVP routes remain.
+4. Restore dependencies for the full solution with `dotnet restore RSSFeedReader.sln`.
 
 ## 2. Implement MVP API
 
