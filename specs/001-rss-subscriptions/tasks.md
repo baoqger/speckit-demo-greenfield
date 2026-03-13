@@ -42,12 +42,12 @@ description: "Task list for implementing MVP RSS subscription management"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Remove Blazor template demo pages and conflicting routes in frontend/RSSFeedReader.UI/Pages/Home.razor, frontend/RSSFeedReader.UI/Pages/Counter.razor, and frontend/RSSFeedReader.UI/Pages/Weather.razor
-- [ ] T006 Update navigation shell for MVP routes only in frontend/RSSFeedReader.UI/Layout/NavMenu.razor and frontend/RSSFeedReader.UI/Layout/MainLayout.razor
-- [ ] T007 [P] Configure backend CORS, problem response handling, and API registration in backend/RSSFeedReader.Api/Program.cs
-- [ ] T008 [P] Configure frontend API base URL and HttpClient registration in frontend/RSSFeedReader.UI/Program.cs and frontend/RSSFeedReader.UI/wwwroot/appsettings.json
-- [ ] T009 Create shared backend subscription domain and request/response models in backend/RSSFeedReader.Api/Models/Subscription.cs, backend/RSSFeedReader.Api/Models/AddSubscriptionRequest.cs, backend/RSSFeedReader.Api/Models/AddSubscriptionResponse.cs, and backend/RSSFeedReader.Api/Models/ListSubscriptionsResponse.cs
-- [ ] T010 Create backend service contract and in-memory store scaffolding in backend/RSSFeedReader.Api/Services/ISubscriptionService.cs and backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
+- [x] T005 Remove Blazor template demo pages and conflicting routes in frontend/RSSFeedReader.UI/Pages/Home.razor, frontend/RSSFeedReader.UI/Pages/Counter.razor, and frontend/RSSFeedReader.UI/Pages/Weather.razor
+- [x] T006 Update navigation shell for MVP routes only in frontend/RSSFeedReader.UI/Layout/NavMenu.razor and frontend/RSSFeedReader.UI/Layout/MainLayout.razor
+- [x] T007 [P] Configure backend CORS, problem response handling, and API registration in backend/RSSFeedReader.Api/Program.cs
+- [x] T008 [P] Configure frontend API base URL and HttpClient registration in frontend/RSSFeedReader.UI/Program.cs and frontend/RSSFeedReader.UI/wwwroot/appsettings.json
+- [x] T009 Create shared backend subscription domain and request/response models in backend/RSSFeedReader.Api/Models/Subscription.cs, backend/RSSFeedReader.Api/Models/AddSubscriptionRequest.cs, backend/RSSFeedReader.Api/Models/AddSubscriptionResponse.cs, and backend/RSSFeedReader.Api/Models/ListSubscriptionsResponse.cs
+- [x] T010 Create backend service contract and in-memory store scaffolding in backend/RSSFeedReader.Api/Services/ISubscriptionService.cs and backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
 
 **Checkpoint**: Foundation ready; user story work can now proceed.
 
