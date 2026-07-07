@@ -86,16 +86,16 @@ description: "Task list for implementing MVP RSS subscription management"
 
 ### Tests for User Story 2
 
-- [ ] T018 [P] [US2] Add integration test for GET /api/subscriptions returning insertion-ordered subscriptions in backend/tests/integration/SubscriptionsGetEndpointTests.cs
-- [ ] T019 [P] [US2] Add unit tests for ordered list retrieval in backend/tests/unit/InMemorySubscriptionServiceListTests.cs
+- [x] T018 [P] [US2] Add integration test for GET /api/subscriptions returning insertion-ordered subscriptions in backend/tests/integration/SubscriptionsGetEndpointTests.cs
+- [x] T019 [P] [US2] Add unit tests for ordered list retrieval in backend/tests/unit/InMemorySubscriptionServiceListTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Implement list-subscriptions behavior in backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
-- [ ] T021 [US2] Implement GET /api/subscriptions endpoint in backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs
-- [ ] T022 [P] [US2] Extend frontend subscription API client with list retrieval in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
-- [ ] T023 [US2] Implement subscription list rendering and empty state in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
-- [ ] T024 [US2] Load subscriptions on page initialization and refresh UI after add in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T020 [US2] Implement list-subscriptions behavior in backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
+- [x] T021 [US2] Implement GET /api/subscriptions endpoint in backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs
+- [x] T022 [P] [US2] Extend frontend subscription API client with list retrieval in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
+- [x] T023 [US2] Implement subscription list rendering and empty state in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T024 [US2] Load subscriptions on page initialization and refresh UI after add in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
 
 **Checkpoint**: User Stories 1 and 2 should both work independently and together.
 

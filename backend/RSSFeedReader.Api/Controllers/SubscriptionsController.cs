@@ -15,6 +15,18 @@ public sealed class SubscriptionsController : ControllerBase
         _subscriptionService = subscriptionService;
     }
 
+    [HttpGet]
+    [ProducesResponseType(typeof(ListSubscriptionsResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ListSubscriptionsResponse>> ListSubscriptions(CancellationToken cancellationToken)
+    {
+        var subscriptions = await _subscriptionService.ListSubscriptionsAsync(cancellationToken);
+
+        return Ok(new ListSubscriptionsResponse
+        {
+            Subscriptions = subscriptions
+        });
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(AddSubscriptionResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]

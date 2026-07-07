@@ -34,8 +34,25 @@ public sealed class SubscriptionsApiClient
         return payload.Subscription;
     }
 
+    public async Task<IReadOnlyList<SubscriptionViewModel>> ListSubscriptionsAsync(CancellationToken cancellationToken = default)
+    {
+        var payload = await _httpClient.GetFromJsonAsync<ListSubscriptionsResponseDto>("subscriptions", cancellationToken);
+
+        if (payload?.Subscriptions is null)
+        {
+            throw new InvalidOperationException("API returned an unexpected response.");
+        }
+
+        return payload.Subscriptions;
+    }
+
     private sealed class AddSubscriptionResponseDto
     {
         public SubscriptionViewModel? Subscription { get; init; }
+    }
+
+    private sealed class ListSubscriptionsResponseDto
+    {
+        public IReadOnlyList<SubscriptionViewModel>? Subscriptions { get; init; }
     }
 }

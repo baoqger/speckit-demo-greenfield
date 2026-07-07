@@ -34,6 +34,9 @@ public sealed class InMemorySubscriptionService : ISubscriptionService
 
     public Task<IReadOnlyList<Subscription>> ListSubscriptionsAsync(CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException("Implemented in task T020.");
+        lock (_sync)
+        {
+            return Task.FromResult<IReadOnlyList<Subscription>>(_subscriptions.ToList());
+        }
     }
 }
