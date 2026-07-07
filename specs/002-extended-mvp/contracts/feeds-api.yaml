@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: RSS Feed Reader Extended-MVP API
+  version: 0.2.0
+  description: API contract for manual feed refresh and feed item retrieval in session scope.
+servers:
+  - url: http://localhost:5151
+paths:
+  /api/subscriptions:
+    get:
+      summary: List current subscriptions
+      operationId: listSubscriptions
+      responses:
+        '200':
+          description: Current subscriptions in insertion order.
+  /api/feeds/refresh:
+    post:
+      summary: Manually refresh all current subscriptions
+      operationId: refreshFeeds
+      responses:
+        '200':
+          description: Refresh completed with success/failure summary and fetched items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RefreshFeedsResponse'
+  /api/feed-items:
+    get:
+      summary: List currently fetched feed items
+      operationId: listFeedItems
+      responses:
+        '200':
+          description: Session-scoped list of fetched feed items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFeedItemsResponse'
+components:
+  schemas:
+    FeedItem:
+      type: object
+      required:
+        - id
+        - subscriptionId
+        - subscriptionUrl
+        - title
+        - link
+        - fetchedAtUtc
+      properties:
+        id:
+          type: string
+        subscriptionId:
+          type: string
+        subscriptionUrl:
+          type: string
+        title:
+          type: string
+        link:
+          type: string
+        publishedAtUtc:
+          type: string
+          format: date-time
+          nullable: true
+        fetchedAtUtc:
+          type: string
+          format: date-time
+    RefreshFailure:
+      type: object
+      required:
+        - subscriptionId
+        - subscriptionUrl
+        - message
+      properties:
+        subscriptionId:
+          type: string
+        subscriptionUrl:
+          type: string
+        message:
+          type: string
+    RefreshResult:
+      type: object
+      required:
+        - requestedSubscriptionCount
+        - succeededSubscriptionCount
+        - failedSubscriptionCount
+        - items
+        - failures
+      properties:
+        requestedSubscriptionCount:
+          type: integer
+          minimum: 0
+        succeededSubscriptionCount:
+          type: integer
+          minimum: 0
+        failedSubscriptionCount:
+          type: integer
+          minimum: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedItem'
+        failures:
+          type: array
+          items:
+            $ref: '#/components/schemas/RefreshFailure'
+    RefreshFeedsResponse:
+      type: object
+      required:
+        - result
+      properties:
+        result:
+          $ref: '#/components/schemas/RefreshResult'
+    ListFeedItemsResponse:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FeedItem'
