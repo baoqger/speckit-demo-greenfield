@@ -59,16 +59,16 @@ description: "Task list for implementing Extended-MVP feed refresh and item disp
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T008 [P] [US1] Add unit tests for refresh execution and partial success counting in backend/tests/unit/InMemoryFeedRefreshServiceRefreshTests.cs
-- [ ] T009 [P] [US1] Add integration tests for POST /api/feeds/refresh success and empty-subscription behavior in backend/tests/integration/FeedsRefreshEndpointTests.cs
+- [x] T008 [P] [US1] Add unit tests for refresh execution and partial success counting in backend/tests/unit/InMemoryFeedRefreshServiceRefreshTests.cs
+- [x] T009 [P] [US1] Add integration tests for POST /api/feeds/refresh success and empty-subscription behavior in backend/tests/integration/FeedsRefreshEndpointTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implement manual refresh workflow using current subscriptions in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
-- [ ] T011 [US1] Add RSS/Atom parsing and feed-item mapping logic in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
-- [ ] T012 [US1] Implement POST /api/feeds/refresh endpoint in backend/RSSFeedReader.Api/Controllers/FeedsController.cs
-- [ ] T013 [US1] Add refresh API client call in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
-- [ ] T014 [US1] Add manual refresh action and status summary binding in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T010 [US1] Implement manual refresh workflow using current subscriptions in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
+- [x] T011 [US1] Add RSS/Atom parsing and feed-item mapping logic in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
+- [x] T012 [US1] Implement POST /api/feeds/refresh endpoint in backend/RSSFeedReader.Api/Controllers/FeedsController.cs
+- [x] T013 [US1] Add refresh API client call in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
+- [x] T014 [US1] Add manual refresh action and status summary binding in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
 
 **Checkpoint**: User Story 1 should be fully functional and independently testable.
 
