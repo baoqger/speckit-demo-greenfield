@@ -15,6 +15,18 @@ public sealed class FeedsController : ControllerBase
         _feedRefreshService = feedRefreshService;
     }
 
+    [HttpGet("/api/feed-items")]
+    [ProducesResponseType(typeof(ListFeedItemsResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ListFeedItemsResponse>> ListFeedItems(CancellationToken cancellationToken)
+    {
+        var items = await _feedRefreshService.ListFeedItemsAsync(cancellationToken);
+
+        return Ok(new ListFeedItemsResponse
+        {
+            Items = items
+        });
+    }
+
     [HttpPost("refresh")]
     [ProducesResponseType(typeof(RefreshFeedsResponse), StatusCodes.Status200OK)]
     public async Task<ActionResult<RefreshFeedsResponse>> RefreshFeeds(CancellationToken cancellationToken)

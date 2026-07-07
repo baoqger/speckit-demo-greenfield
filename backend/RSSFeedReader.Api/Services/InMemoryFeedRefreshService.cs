@@ -46,11 +46,16 @@ public sealed class InMemoryFeedRefreshService : IFeedRefreshService
                     {
                         continue;
                     }
+                    link = link.Trim();
 
                     var title = item.Title?.Text;
                     if (string.IsNullOrWhiteSpace(title))
                     {
                         title = "(untitled item)";
+                    }
+                    else
+                    {
+                        title = title.Trim();
                     }
 
                     refreshedItems.Add(new FeedItem

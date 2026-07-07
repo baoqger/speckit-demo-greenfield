@@ -82,16 +82,16 @@ description: "Task list for implementing Extended-MVP feed refresh and item disp
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Add unit tests for feed item list retrieval and item normalization in backend/tests/unit/InMemoryFeedRefreshServiceListItemsTests.cs
-- [ ] T016 [P] [US2] Add integration tests for GET /api/feed-items payload shape in backend/tests/integration/FeedItemsGetEndpointTests.cs
+- [x] T015 [P] [US2] Add unit tests for feed item list retrieval and item normalization in backend/tests/unit/InMemoryFeedRefreshServiceListItemsTests.cs
+- [x] T016 [P] [US2] Add integration tests for GET /api/feed-items payload shape in backend/tests/integration/FeedItemsGetEndpointTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Implement feed item list retrieval behavior in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
-- [ ] T018 [US2] Implement GET /api/feed-items endpoint in backend/RSSFeedReader.Api/Controllers/FeedsController.cs
-- [ ] T019 [P] [US2] Add feed item listing API client call in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
-- [ ] T020 [US2] Implement feed item rendering (title + link) in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
-- [ ] T021 [US2] Load and refresh feed item list after manual refresh in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T017 [US2] Implement feed item list retrieval behavior in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
+- [x] T018 [US2] Implement GET /api/feed-items endpoint in backend/RSSFeedReader.Api/Controllers/FeedsController.cs
+- [x] T019 [P] [US2] Add feed item listing API client call in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
+- [x] T020 [US2] Implement feed item rendering (title + link) in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
+- [x] T021 [US2] Load and refresh feed item list after manual refresh in frontend/RSSFeedReader.UI/Pages/Subscriptions.razor
 
 **Checkpoint**: User Stories 1 and 2 should both work independently and together.
 
