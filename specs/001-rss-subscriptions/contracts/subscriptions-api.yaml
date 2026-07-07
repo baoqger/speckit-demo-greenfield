@@ -3,6 +3,15 @@ info:
   title: RSS Feed Reader MVP API
   version: 0.1.0
   description: Minimal API contract for managing RSS subscription URLs in-memory.
+  x-implementation-notes:
+    - Contract is implemented by SubscriptionsController and InMemorySubscriptionService.
+    - MVP scope intentionally excludes persistence, feed validation, and feed retrieval.
+  x-implementation-references:
+    - backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs
+    - backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs
+    - backend/RSSFeedReader.Api/Models/AddSubscriptionRequest.cs
+    - backend/RSSFeedReader.Api/Models/AddSubscriptionResponse.cs
+    - backend/RSSFeedReader.Api/Models/ListSubscriptionsResponse.cs
 servers:
   - url: http://localhost:5151
 paths:

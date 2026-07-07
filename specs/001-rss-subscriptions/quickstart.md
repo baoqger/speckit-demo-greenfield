@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- .NET 8 SDK installed
+- .NET 9 SDK installed
 - Git working copy on branch `001-rss-subscriptions`
 
 ## 1. Create Solution Skeleton
@@ -46,3 +46,35 @@
 - User can paste URL and add subscription.
 - UI shows updated list immediately.
 - No feed fetching, feed item display, or persistence behavior present.
+
+## 7. API Contract Alignment Notes
+
+- OpenAPI server URL aligns with backend local HTTP profile: `http://localhost:5151`.
+- `POST /api/subscriptions` maps to `AddSubscription` in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
+- `GET /api/subscriptions` maps to `ListSubscriptions` in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`.
+- In-memory ordered storage behavior is implemented in `backend/RSSFeedReader.Api/Services/InMemorySubscriptionService.cs`.
+- Request/response schema models map to:
+   - `backend/RSSFeedReader.Api/Models/AddSubscriptionRequest.cs`
+   - `backend/RSSFeedReader.Api/Models/AddSubscriptionResponse.cs`
+   - `backend/RSSFeedReader.Api/Models/ListSubscriptionsResponse.cs`
+
+## 8. Verification Notes (2026-07-07)
+
+### Automated validation
+
+1. `dotnet restore RSSFeedReader.sln` succeeded.
+2. `dotnet test backend/tests/unit/RSSFeedReader.Api.UnitTests.csproj` succeeded (4 passed, 0 failed).
+3. `dotnet test backend/tests/integration/RSSFeedReader.Api.IntegrationTests.csproj` succeeded (3 passed, 0 failed).
+4. `dotnet build frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj` succeeded.
+
+### Live quickstart smoke validation
+
+1. Backend started with `dotnet run --project backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj --launch-profile http` and listened on `http://localhost:5151`.
+2. Frontend started with `dotnet run --project frontend/RSSFeedReader.UI/RSSFeedReader.UI.csproj --launch-profile http` and listened on `http://localhost:5213`.
+3. Runtime checks passed:
+    - Initial GET subscription count: `0`
+    - After two POSTs, GET subscription count: `2`
+    - Last two URLs remained insertion-ordered:
+       - `http://example.com/phase5-first.xml`
+       - `http://example.com/phase5-second.xml`
+    - Frontend root responded with HTTP `200`.

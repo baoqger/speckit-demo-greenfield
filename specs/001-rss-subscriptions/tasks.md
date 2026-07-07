@@ -105,9 +105,9 @@ description: "Task list for implementing MVP RSS subscription management"
 
 **Purpose**: Final validation and cross-story hardening required for MVP completion.
 
-- [ ] T025 [P] Add launch settings and local port configuration in backend/RSSFeedReader.Api/Properties/launchSettings.json and frontend/RSSFeedReader.UI/Properties/launchSettings.json
-- [ ] T026 [P] Add API contract alignment notes and implementation references in specs/001-rss-subscriptions/contracts/subscriptions-api.yaml and specs/001-rss-subscriptions/quickstart.md
-- [ ] T027 Run the full quickstart validation workflow and update verification notes in specs/001-rss-subscriptions/quickstart.md
+- [x] T025 [P] Add launch settings and local port configuration in backend/RSSFeedReader.Api/Properties/launchSettings.json and frontend/RSSFeedReader.UI/Properties/launchSettings.json
+- [x] T026 [P] Add API contract alignment notes and implementation references in specs/001-rss-subscriptions/contracts/subscriptions-api.yaml and specs/001-rss-subscriptions/quickstart.md
+- [x] T027 Run the full quickstart validation workflow and update verification notes in specs/001-rss-subscriptions/quickstart.md
 
 ---
 
