@@ -31,6 +31,11 @@ builder.Services.AddCors(options =>
     });
 });
 builder.Services.AddSingleton<ISubscriptionService, InMemorySubscriptionService>();
+builder.Services.AddSingleton<IFeedRefreshService, InMemoryFeedRefreshService>();
+builder.Services.AddHttpClient("FeedFetcher", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
 
 var app = builder.Build();
 

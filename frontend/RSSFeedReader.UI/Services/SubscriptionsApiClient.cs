@@ -46,6 +46,33 @@ public sealed class SubscriptionsApiClient
         return payload.Subscriptions;
     }
 
+    public async Task<RefreshResultViewModel> RefreshFeedsAsync(CancellationToken cancellationToken = default)
+    {
+        var response = await _httpClient.PostAsync("feeds/refresh", content: null, cancellationToken);
+        response.EnsureSuccessStatusCode();
+
+        var payload = await response.Content.ReadFromJsonAsync<RefreshFeedsResponseDto>(cancellationToken: cancellationToken);
+
+        if (payload?.Result is null)
+        {
+            throw new InvalidOperationException("API returned an unexpected response.");
+        }
+
+        return payload.Result;
+    }
+
+    public async Task<IReadOnlyList<FeedItemViewModel>> ListFeedItemsAsync(CancellationToken cancellationToken = default)
+    {
+        var payload = await _httpClient.GetFromJsonAsync<ListFeedItemsResponseDto>("feed-items", cancellationToken);
+
+        if (payload?.Items is null)
+        {
+            throw new InvalidOperationException("API returned an unexpected response.");
+        }
+
+        return payload.Items;
+    }
+
     private sealed class AddSubscriptionResponseDto
     {
         public SubscriptionViewModel? Subscription { get; init; }
@@ -54,5 +81,15 @@ public sealed class SubscriptionsApiClient
     private sealed class ListSubscriptionsResponseDto
     {
         public IReadOnlyList<SubscriptionViewModel>? Subscriptions { get; init; }
+    }
+
+    private sealed class RefreshFeedsResponseDto
+    {
+        public RefreshResultViewModel? Result { get; init; }
+    }
+
+    private sealed class ListFeedItemsResponseDto
+    {
+        public IReadOnlyList<FeedItemViewModel>? Items { get; init; }
     }
 }

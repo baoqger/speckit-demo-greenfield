@@ -28,9 +28,9 @@ description: "Task list for implementing Extended-MVP feed refresh and item disp
 
 **Purpose**: Add required package and baseline model/service files needed by all stories.
 
-- [ ] T001 Add feed parsing package references in backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj
-- [ ] T002 [P] Add feed item and refresh response models in backend/RSSFeedReader.Api/Models/FeedItem.cs, backend/RSSFeedReader.Api/Models/RefreshFailure.cs, backend/RSSFeedReader.Api/Models/RefreshResult.cs, backend/RSSFeedReader.Api/Models/RefreshFeedsResponse.cs, and backend/RSSFeedReader.Api/Models/ListFeedItemsResponse.cs
-- [ ] T003 [P] Add frontend feed item and refresh summary view models in frontend/RSSFeedReader.UI/Models/FeedItemViewModel.cs and frontend/RSSFeedReader.UI/Models/RefreshResultViewModel.cs
+- [x] T001 Add feed parsing package references in backend/RSSFeedReader.Api/RSSFeedReader.Api.csproj
+- [x] T002 [P] Add feed item and refresh response models in backend/RSSFeedReader.Api/Models/FeedItem.cs, backend/RSSFeedReader.Api/Models/RefreshFailure.cs, backend/RSSFeedReader.Api/Models/RefreshResult.cs, backend/RSSFeedReader.Api/Models/RefreshFeedsResponse.cs, and backend/RSSFeedReader.Api/Models/ListFeedItemsResponse.cs
+- [x] T003 [P] Add frontend feed item and refresh summary view models in frontend/RSSFeedReader.UI/Models/FeedItemViewModel.cs and frontend/RSSFeedReader.UI/Models/RefreshResultViewModel.cs
 
 ---
 
@@ -40,10 +40,10 @@ description: "Task list for implementing Extended-MVP feed refresh and item disp
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 Create feed refresh service contract in backend/RSSFeedReader.Api/Services/IFeedRefreshService.cs
-- [ ] T005 Implement in-memory feed refresh service scaffold with result state storage in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
-- [ ] T006 [P] Register feed refresh service and named HttpClient configuration in backend/RSSFeedReader.Api/Program.cs
-- [ ] T007 [P] Extend frontend API client contract surface for refresh and item listing in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
+- [x] T004 Create feed refresh service contract in backend/RSSFeedReader.Api/Services/IFeedRefreshService.cs
+- [x] T005 Implement in-memory feed refresh service scaffold with result state storage in backend/RSSFeedReader.Api/Services/InMemoryFeedRefreshService.cs
+- [x] T006 [P] Register feed refresh service and named HttpClient configuration in backend/RSSFeedReader.Api/Program.cs
+- [x] T007 [P] Extend frontend API client contract surface for refresh and item listing in frontend/RSSFeedReader.UI/Services/SubscriptionsApiClient.cs
 
 **Checkpoint**: Foundation ready; user story implementation can now proceed.
 
